@@ -1,0 +1,16 @@
+# 'set -e' hace que el script se detenga inmediatamente si un comando falla
+set -e
+
+echo "🛡️  [DevSecOps] Iniciando auditoría de seguridad pre-commit..."
+
+# Auditar Frontend (solo fallará si hay vulnerabilidades 'high' o 'critical')
+echo "🔍 Revisando dependencias en FRONTEND..."
+cd frontend && npm audit --audit-level=high
+cd ..
+
+# Auditar Backend
+echo "🔍 Revisando dependencias en BACKEND..."
+cd backend && npm audit --audit-level=high
+cd ..
+
+echo "✅ [Seguridad] No se detectaron vulnerabilidades críticas. Procediendo..."
